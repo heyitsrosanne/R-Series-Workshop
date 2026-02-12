@@ -1,0 +1,115 @@
+---
+title: "R series Episode 2: <br/>"
+subtitle: "Creating Awsome Web slides in Quarto with revealjs"
+author: "Rosanne Botland"
+institute: "school of Computing and Information systems, SMU"
+date: "`r Sys.Date ()`"
+format: 
+  revealjs:
+    width: 1600
+    height: 900
+    incremental: true # this created 'animations' of the order of when objects appear
+editor: visual
+---
+
+## SLIDE 2: LETGOOOOOO
+
+### this is a sub-text
+
+i wonder what this text is:
+
+-   lets add some bullet points
+
+-   and another one :D
+
+## This is title 3
+
+Because you are:
+
+-   tired of creating PowerPoint Slides
+
+-   Interested to create awesome web slides using R
+
+## Hello plot
+
+```{r}
+pacman::p_load(tidyverse, knitr, DT) 
+
+exam_data <- read_csv("data/Exam_data.csv")
+
+ggplot(data=exam_data, aes(x = MATHS)) +
+  geom_histogram(bins=10, 
+                 boundary = 100,
+                 color="black", 
+                 fill="light blue") +
+  ggtitle("Distribution of Maths scores")
+```
+
+## Split columns slide
+
+:::::: columns
+::: {.column width="50%"}
+```{r}
+#| echo: true
+#| eval: false
+
+ggplot(data=exam_data, aes(x = MATHS)) +
+  geom_histogram(bins=10, 
+                 boundary = 100,
+                 color="black", 
+                 fill="light blue") +
+  ggtitle("Distribution of Maths scores")
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| eval: true
+#| fig-height: 8
+
+ggplot(data=exam_data, aes(x = MATHS)) +
+  geom_histogram(bins=10, 
+                 boundary = 100,
+                 color="black", 
+                 fill="light blue") +
+  ggtitle("Distribution of Maths scores")
+```
+:::
+
+::: panel-tabset
+## this is code chunk
+
+::: {style="font-size: 1.5em}
+
+```{r}
+#| eval: true
+pacman::p_load(tidyverse)
+
+exam_data <- read_csv("data/Exam_data.csv")
+
+ggplot(data=exam_data, aes(x = MATHS)) +
+  geom_histogram(bins=10, 
+                 boundary = 100,
+                 color="black", 
+                 fill="light blue") +
+  ggtitle("Distribution of Maths scores")
+```
+:::
+
+## New page
+
+```{r}
+#| eval: false
+pacman::p_load(tidyverse)
+
+exam_data <- read_csv("data/Exam_data.csv")
+
+ggplot(data=exam_data, aes(x = MATHS)) +
+  geom_histogram(bins=10,
+                boundary = 100,
+                color="black",
+                fill="light-blue") +
+  ggtitle("Distribution of Maths scores")
+```
+::::::
